@@ -10,24 +10,33 @@ Last checked on 2026-12-19:
 - The Set is saved locally as `Live Loop Setup.als` in the workspace root. It is separate from this Git repository.
 - Tempo is 120 BPM and time signature is 4/4.
 - The Live scale display showed C Minor at the last check. The original Piano, Bass, and Drums clips were created earlier in C major and have been preserved; confirm the scale is intentional before composing more notes.
-- Playback is stopped.
+- Playback was already running when the blank scene was added; adding it did not stop playback.
 - The existing first scene, `Piano + Bass + Drums`, contains the original 16-beat (four-bar) Piano, Bass, and Drums clips.
 - `Lead Layer` and `Texture Layer` are additional MIDI tracks. Both have Live's Drift instrument and an empty 16-beat (four-bar) MIDI clip in the second scene.
-- `Lead Layer` is armed for recording. `Texture Layer` is not armed.
+- Track arming can change while working; check the Arm button before each take.
 - Global Quantization is 1 Bar. Metronome Count-In is 1 Bar, and the metronome is set to play only while recording.
+- A ninth scene, `My Loop - Blank`, was added with empty clip slots on all five tracks. It does not erase or copy the existing clips.
 
-Live Lite allows up to eight audio/MIDI tracks. This Set uses five, leaving three available.
+Live Lite allows up to eight audio/MIDI tracks and 16 scenes. This Set uses five tracks and nine scenes.
 
 ## Beginner: Record a Layer
 
 The **Session View** is the grid: tracks are columns, and scenes/clips are rows. It is the easiest view for starting loops. Press **Tab** to switch between Session View and Arrangement View.
 
-1. In Session View, launch the `Piano + Bass + Drums` scene to hear the existing backing loop.
-2. `Lead Layer` is already armed. Launch its `Lead - 4 bars` clip from the second scene. This starts its empty four-bar loop without stopping clips on other tracks.
-3. Press **Session Record** in Live's top bar. After the one-bar count-in, play the Launchkey. Your notes are recorded into the playing MIDI clip.
-4. Press **Session Record** again to stop adding notes. The clip keeps looping; recording longer than four bars adds notes over later passes rather than extending the loop.
-5. To record Texture, arm `Texture Layer`, launch `Texture - 4 bars`, and press Session Record again. By default, arming one track disarms the other, so check which track is armed before recording.
+### Start a completely fresh loop
+
+1. In Session View, find the `My Loop - Blank` row near the bottom. Its slots are empty; the tracks and their instruments are still there.
+2. Arm the track you want to record into. Click the small **Clip Record** button in that track's empty slot on the blank row—not the scene-launch button at the far right.
+3. Wait through the one-bar count-in, then play. Live starts recording on the bar.
+4. To make a four-bar loop, play four bars and press that slot's **Clip Launch** button at the start of the next bar. Global Quantization is 1 Bar, so the end is aligned to a bar; the recorded clip then loops.
+5. To add another part, arm its track and repeat in the same blank row. Arming a track normally disarms the previous one.
 6. Press **Ctrl+S** to save changes to the Set.
+
+The one-bar count-in and one-bar Global Quantization are set, but there is no automatic four-bar recording limit. Global Quantization aligns clip starts and ends to bars; it does not automatically quantize every note. Record Quantization is a separate setting and was not changed. You end a take when you are ready; for exactly four bars, press Clip Launch at the next bar after your four-bar performance.
+
+### Play the existing loop instead
+
+Launch the `Piano + Bass + Drums` scene to hear the original parts. To add the existing Lead or Texture clip over it, launch that clip individually from the second scene. Do not launch the whole second scene, because its empty Piano/Bass/Drums slots may stop those tracks.
 
 The blank clips do not contain notes yet. Drift is a synth instrument, so the tracks can make sound when played, but the user supplies the music.
 
