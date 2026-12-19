@@ -7,15 +7,16 @@ These notes record the current Ableton Live Lite setup and explain how to use it
 Last checked on 2026-12-19:
 
 - Ableton Live 12.4.17 Lite; Live 12.1 or newer is supported by this MCP project.
-- The Set is saved locally as `Live Loop Setup.als` in the workspace root. It is separate from this Git repository.
+- The Set is saved locally at `E:\random projects\music composing\Live Loop Setup Project\Live Loop Setup.als`, separate from this Git repository.
 - Tempo is 120 BPM and time signature is 4/4.
-- The Live scale display showed C Minor at the last check. The original Piano, Bass, and Drums clips were created earlier in C major and have been preserved; confirm the scale is intentional before composing more notes.
+- The Live scale display is C Major.
 - Playback was already running when the blank scene was added; adding it did not stop playback.
 - The existing first scene, `Piano + Bass + Drums`, contains the original 16-beat (four-bar) Piano, Bass, and Drums clips.
 - `Lead Layer` and `Texture Layer` are additional MIDI tracks. Both have Live's Drift instrument and an empty 16-beat (four-bar) MIDI clip in the second scene.
 - Track arming can change while working; check the Arm button before each take.
 - Global Quantization is 1 Bar. Metronome Count-In is 1 Bar, and the metronome is set to play only while recording.
-- A ninth scene, `My Loop - Blank`, was added with empty clip slots on all five tracks. It does not erase or copy the existing clips.
+- The ninth scene is `My Loop - 2-Bar Template`. It has one empty, looping 8-beat (two-bar) MIDI clip on each of the five tracks: Piano, Bass, Drums, Lead Layer, and Texture Layer. These are blank clips ready for recording, not empty slots.
+- A separate Drum clip in scene 2 is 4 beats (one bar); it is not one of the prepared template clips.
 
 Live Lite allows up to eight audio/MIDI tracks and 16 scenes. This Set uses five tracks and nine scenes.
 
@@ -23,22 +24,22 @@ Live Lite allows up to eight audio/MIDI tracks and 16 scenes. This Set uses five
 
 The **Session View** is the grid: tracks are columns, and scenes/clips are rows. It is the easiest view for starting loops. Press **Tab** to switch between Session View and Arrangement View.
 
-### Start a completely fresh loop
+### Record into the two-bar template
 
-1. In Session View, find the `My Loop - Blank` row near the bottom. Its slots are empty; the tracks and their instruments are still there.
-2. Arm the track you want to record into. Click the small **Clip Record** button in that track's empty slot on the blank row—not the scene-launch button at the far right.
-3. Wait through the one-bar count-in, then play. Live starts recording on the bar.
-4. To make a four-bar loop, play four bars and press that slot's **Clip Launch** button at the start of the next bar. Global Quantization is 1 Bar, so the end is aligned to a bar; the recorded clip then loops.
-5. To add another part, arm its track and repeat in the same blank row. Arming a track normally disarms the previous one.
+1. In Session View, find `My Loop - 2-Bar Template` near the bottom.
+2. Arm just the instrument track you want to record into, then launch that track's named `- 2 bars` clip.
+3. Press **Session Record** to record/overdub into the playing loop. The one-bar count-in applies; start playing after it.
+4. Press **Session Record** again when you are done recording. The clip keeps playing and its loop stays two bars, even if you record for more than two bars; extra passes add notes to the same loop.
+5. To record another layer, arm its track and use its two-bar clip. Arming a track normally disarms the previous one.
 6. Press **Ctrl+S** to save changes to the Set.
 
-The one-bar count-in and one-bar Global Quantization are set, but there is no automatic four-bar recording limit. Global Quantization aligns clip starts and ends to bars; it does not automatically quantize every note. Record Quantization is a separate setting and was not changed. You end a take when you are ready; for exactly four bars, press Clip Launch at the next bar after your four-bar performance.
+The prepared clips are already set to two bars, so they will not grow if you wait too long to stop. Session Record still does not stop automatically after two bars: it toggles MIDI overdubbing, so press it again when ready. Global Quantization is 1 Bar, so clip launches and recording changes align to bars; it does not automatically quantize every note. Record Quantization is a separate setting and was not changed.
 
 ### Play the existing loop instead
 
-Launch the `Piano + Bass + Drums` scene to hear the original parts. To add the existing Lead or Texture clip over it, launch that clip individually from the second scene. Do not launch the whole second scene, because its empty Piano/Bass/Drums slots may stop those tracks.
+Launch the `Piano + Bass + Drums` scene to hear the original parts. To add the existing Lead or Texture clip over it, launch that clip individually from the second scene. Avoid launching the whole second scene: its Piano and Bass slots are empty, and its Drum clip is only one bar.
 
-The blank clips do not contain notes yet. Drift is a synth instrument, so the tracks can make sound when played, but the user supplies the music.
+The two-bar template clips do not contain notes yet. Drift is a synth instrument, so the tracks can make sound when played, but the user supplies the music.
 
 ## Seeing the Layers
 
