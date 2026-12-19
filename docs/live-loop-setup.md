@@ -1,0 +1,62 @@
+# Live Loop Setup Notes
+
+These notes record the current Ableton Live Lite setup and explain how to use it. They are for this user's local workflow, not required configuration for every ableton-mcp installation.
+
+## Current Live Set
+
+Last checked on 2026-12-19:
+
+- Ableton Live 12.4.17 Lite; Live 12.1 or newer is supported by this MCP project.
+- The Set is saved locally at `E:\random projects\music composing\Live Loop Setup Project\Live Loop Setup.als`, separate from this Git repository.
+- Tempo is 120 BPM and time signature is 4/4.
+- The Live scale display is C Major.
+- Playback was already running when the blank scene was added; adding it did not stop playback.
+- The existing first scene, `Piano + Bass + Drums`, contains the original 16-beat (four-bar) Piano, Bass, and Drums clips.
+- `Lead Layer` and `Texture Layer` are additional MIDI tracks. Both have Live's Drift instrument and an empty 16-beat (four-bar) MIDI clip in the second scene.
+- Track arming can change while working; check the Arm button before each take.
+- Global Quantization is 1 Bar. Metronome Count-In is 1 Bar, and the metronome is set to play only while recording.
+- The ninth scene is `My Loop - 2-Bar Template`. It has one empty, looping 8-beat (two-bar) MIDI clip on each of the five tracks: Piano, Bass, Drums, Lead Layer, and Texture Layer. These are blank clips ready for recording, not empty slots.
+- A separate Drum clip in scene 2 is 4 beats (one bar); it is not one of the prepared template clips.
+
+Live Lite allows up to eight audio/MIDI tracks and 16 scenes. This Set uses five tracks and nine scenes.
+
+## Beginner: Record a Layer
+
+The **Session View** is the grid: tracks are columns, and scenes/clips are rows. It is the easiest view for starting loops. Press **Tab** to switch between Session View and Arrangement View.
+
+### Record into the two-bar template
+
+1. In Session View, find `My Loop - 2-Bar Template` near the bottom.
+2. Arm just the instrument track you want to record into, then launch that track's named `- 2 bars` clip.
+3. Press **Session Record** to record/overdub into the playing loop. The one-bar count-in applies; start playing after it.
+4. Press **Session Record** again when you are done recording. The clip keeps playing and its loop stays two bars, even if you record for more than two bars; extra passes add notes to the same loop.
+5. To record another layer, arm its track and use its two-bar clip. Arming a track normally disarms the previous one.
+6. Press **Ctrl+S** to save changes to the Set.
+
+The prepared clips are already set to two bars, so they will not grow if you wait too long to stop. Session Record still does not stop automatically after two bars: it toggles MIDI overdubbing, so press it again when ready. Global Quantization is 1 Bar, so clip launches and recording changes align to bars; it does not automatically quantize every note. Record Quantization is a separate setting and was not changed.
+
+### Play the existing loop instead
+
+Launch the `Piano + Bass + Drums` scene to hear the original parts. To add the existing Lead or Texture clip over it, launch that clip individually from the second scene. Avoid launching the whole second scene: its Piano and Bass slots are empty, and its Drum clip is only one bar.
+
+The two-bar template clips do not contain notes yet. Drift is a synth instrument, so the tracks can make sound when played, but the user supplies the music.
+
+## Seeing the Layers
+
+- In Session View, each instrument has its own column. The highlighted/playing clip shows which loop is active on each track.
+- Arrangement View is a left-to-right timeline. It is useful for seeing song structure after Session performances are recorded into the Arrangement; Session clips do not automatically appear there just because they are playing.
+- Open a MIDI clip to see its notes in the piano roll. Live shows the note pattern for one clip at a time.
+
+## Launchkey MK4 Notes
+
+- Keep the Launchkey MK4 selected as its own Live control surface and use its DAW input/output ports. Keep AbletonMCP in a separate control-surface slot with its input/output set to None.
+- The arrow buttons can navigate/select tracks, but automatic arm-on-selection has not been configured or verified in this setup. Use the track's Arm button to change the recording track.
+- Once a MIDI track is armed, Live locks a supported control surface to that track's instrument.
+
+## Connection and Installation Notes
+
+- On this Windows machine, the AbletonMCP Remote Script is installed under the User Library path configured in Live. That configured path has a nested `User Library\User Library` folder; use Live's actual User Library location rather than assuming a standard Documents path.
+- After changing files in `remote_script/`, run `uv run ableton-mcp install-script` again, then restart Live and select **AbletonMCP** in a control-surface slot. Keep it separate from the Launchkey MK4.
+- The VS Code MCP registration is in the workspace-level `.vscode/mcp.json` and points to this checkout's virtual environment. It is outside this repository.
+- The repository was forked to `nima14/ableton-mcp`, with the upstream repository configured as `ok2ju/ableton-mcp`. No source code changes were made for this setup.
+- The initial Windows test run reported 301 passed, 7 failed, and 2 skipped. The failures appeared to assume POSIX/macOS behavior; this result has not been rechecked since.

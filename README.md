@@ -208,6 +208,8 @@ Tested 2026-12-14 with ACE-Step 1.5 on an Apple Silicon Mac (M4 Pro) and Live Li
 
 The server also sends instructions to the agent once per session (`src/ableton_mcp/lessons.py`). They tell it to check Live before changing anything, explain each change in plain words, reuse tracks under Lite's limits, offer `undo_last`, and remind you once to press Cmd+S at the end of a task that changed the Set.
 
+For a beginner-focused Windows + Live Lite looping workflow, see [Live loop setup notes](docs/live-loop-setup.md).
+
 Guided lessons are MCP prompts. In Claude Code, type `/` and pick one. They take no arguments: the lesson asks you instead.
 
 | Command | What you build |
